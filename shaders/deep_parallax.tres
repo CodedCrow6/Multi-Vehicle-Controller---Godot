@@ -1,0 +1,26 @@
+[gd_resource type="VisualShader" format=3 uid="uid://dxdk4r04vygms"]
+
+[ext_resource type="Texture2D" uid="uid://c5qjfqrtx5ud1" path="res://textures/texture_rock_albedo.png" id="1_g35qb"]
+[ext_resource type="Script" uid="uid://d4kl5xifhj0o5" path="res://addons/vs_plugin/3d/deep_parallax.gd" id="2_yc80g"]
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_7sr23"]
+texture = ExtResource("1_g35qb")
+texture_type = 1
+
+[sub_resource type="VisualShaderNodeTexture2DParameter" id="VisualShaderNodeTexture2DParameter_kvisg"]
+parameter_name = "DepthTexture"
+
+[sub_resource type="VisualShaderNodeCustom" id="VisualShaderNodeCustom_kchos"]
+default_input_values = [3, 64.0, 4, 128.0, 9, Vector3(1, 1, 0)]
+initialized = true
+script = ExtResource("2_yc80g")
+
+[resource]
+modes/diffuse = 2
+nodes/fragment/3/node = SubResource("VisualShaderNodeTexture_7sr23")
+nodes/fragment/3/position = Vector2(-9.45013, 184.448)
+nodes/fragment/4/node = SubResource("VisualShaderNodeTexture2DParameter_kvisg")
+nodes/fragment/4/position = Vector2(-960, 300)
+nodes/fragment/5/node = SubResource("VisualShaderNodeCustom_kchos")
+nodes/fragment/5/position = Vector2(-380, 300)
+nodes/fragment/connections = PackedInt32Array(3, 0, 0, 0, 4, 0, 5, 1, 5, 0, 3, 0)

@@ -1,0 +1,22 @@
+# Godot 4.x 项目应忽略的文件
+
+# 缓存和导入的资源。这个文件夹由 Godot 自动生成，体积可能很大。
+.godot/
+
+# Mono/C# 编译文件
+.mono/
+
+# 编辑器生成的文件
+export_presets.cfg
+*.translation
+
+# 导出的游戏包和二进制文件
+*.export/
+*.export_debug/
+*.apk
+*.aab
+*.pck
+*.zip
+*.exe
+*.dmg
+*.app/

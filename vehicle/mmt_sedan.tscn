@@ -1,0 +1,348 @@
+[gd_scene format=3 uid="uid://1pn6ha8ckrx5"]
+
+[ext_resource type="Script" uid="uid://dvj3nxiibt1gf" path="res://vehicle/mmt_sedan.gd" id="1_3tkd7"]
+[ext_resource type="Script" uid="uid://2c1j0nwkn6oy" path="res://vehicle/mmt_wheel_component.gd" id="2_w1nle"]
+[ext_resource type="Script" uid="uid://dlgxwpy05m780" path="res://vehicle/mmt_engine_component.gd" id="3_f11t7"]
+[ext_resource type="Curve" uid="uid://bl0e8y6sxp8wl" path="res://vehicle/sedan_santana_torque_curve.tres" id="4_2hqnl"]
+[ext_resource type="Script" uid="uid://c4y4ui8rjck22" path="res://vehicle/mmt_gearbox_component.gd" id="4_8ps3r"]
+[ext_resource type="Script" uid="uid://cpysfyfrbohwh" path="res://vehicle/mmt_debug_display_2d.gd" id="5_8ps3r"]
+[ext_resource type="Script" uid="uid://cjr6ntoyfc8ck" path="res://vehicle/mmt_differential_component.gd" id="6_26xap"]
+[ext_resource type="Script" uid="uid://d3n0tpnw4446d" path="res://vehicle/mmt_anti_roll_bar.gd" id="7_qw1uf"]
+[ext_resource type="PackedScene" uid="uid://d1baq547l4k53" path="res://vehicle/visuals/santana/santana_body.glb" id="8_7nokl"]
+[ext_resource type="Script" uid="uid://drf1bew7jyodo" path="res://vehicle/visuals/mmt_wheel_visualizer.gd" id="8_qx5fr"]
+[ext_resource type="Script" uid="uid://dembvnti5442q" path="res://vehicle/mmt_steering_component.gd" id="9_64qgb"]
+[ext_resource type="Script" uid="uid://dxfjhm518lvdy" path="res://vehicle/mmt_input_filter_component.gd" id="11_oboxw"]
+[ext_resource type="Script" uid="uid://b4u4udeyygg6u" path="res://vehicle/mmt_tcs_component.gd" id="11_qcqm5"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_71kbo"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_7nokl"]
+points = PackedVector3Array(-0.8706, 0.42644346, -2.2007437, 0.7852074, 0.8447667, 2.213197, -0.5566431, 1.4349723, -1.0202812, 0.9058444, 0.98735505, -2.2935538, -0.7783108, 0.3038194, 2.123396, 0.8267945, 0.3162, -1.8262429, -0.83428216, 0.98735505, 2.056695, 0.543188, 1.4225252, 0.02670002, 0.7772561, 0.3038527, 2.1232746, -0.906854, 0.98735505, -2.2935538, -0.8278041, 0.3162, -1.8262429, 0.8332726, 0.98735505, 2.056695, -0.6130072, 1.3623217, 0.4778754, 0.55563354, 1.4349723, -1.0202812, 0.8706, 0.4259186, -2.2033281, 0.8332726, 1.0599908, -2.2935538, -0.8006281, 0.5657908, 2.2533007, 0.84082294, 0.50859904, 2.1130345, -0.84086907, 0.50902295, 2.1106455, 0.6119976, 1.3623217, 0.4778754, -0.83428216, 1.0599908, -2.2935538, 0.79993045, 0.5656688, 2.2541687, 0.8393831, 0.30763972, 1.0344076, -0.8394397, 0.30828777, 1.0332642, -0.54419756, 1.4225252, 0.02670002, -0.7855695, 0.8447947, 2.211395, -0.6753063, 1.2965554, 0.3480377, 0.6735659, 1.2961029, 0.28333083, -0.84793663, 0.370311, -2.0747716, 0.62582207, 1.3732358, -1.1599457, -0.62607354, 1.3726373, -1.1585095, 0.84692705, 0.370311, -2.0747716)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qcqm5"]
+albedo_color = Color(0.5324254, 0.1825436, 0.16864067, 1)
+metallic = 0.18
+metallic_specular = 0.56
+roughness = 0.28
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_64qgb"]
+noise_type = 3
+frequency = 0.96
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_64qgb"]
+noise = SubResource("FastNoiseLite_64qgb")
+as_normal_map = true
+bump_strength = 0.5
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_71kbo"]
+noise_type = 3
+frequency = 0.2948
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_kfwlb"]
+noise = SubResource("FastNoiseLite_71kbo")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_71kbo"]
+albedo_color = Color(0, 0, 0, 1)
+metallic_specular = 0.63
+roughness_texture = SubResource("NoiseTexture2D_kfwlb")
+normal_enabled = true
+normal_texture = SubResource("NoiseTexture2D_64qgb")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2hqnl"]
+material = SubResource("StandardMaterial3D_71kbo")
+top_radius = 0.28
+bottom_radius = 0.28
+height = 0.185
+
+[sub_resource type="Gradient" id="Gradient_64qgb"]
+colors = PackedColorArray(0.5027185, 0.50271857, 0.5027184, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_kfwlb"]
+noise_type = 3
+seed = 15
+frequency = 0.0151
+domain_warp_type = 1
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_3236b"]
+noise = SubResource("FastNoiseLite_kfwlb")
+color_ramp = SubResource("Gradient_64qgb")
+normalize = false
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_64qgb"]
+albedo_color = Color(0.6858353, 0.68583524, 0.6858352, 1)
+metallic = 1.0
+metallic_specular = 0.0
+roughness = 0.36
+roughness_texture = SubResource("NoiseTexture2D_3236b")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_qcqm5"]
+material = SubResource("StandardMaterial3D_64qgb")
+top_radius = 0.18
+bottom_radius = 0.18
+height = 0.185
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qx5fr"]
+albedo_color = Color(0.97586995, 0, 0.399885, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7nokl"]
+material = SubResource("StandardMaterial3D_qx5fr")
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.121
+
+[node name="MMTSedan" type="RigidBody3D" unique_id=1500364419 node_paths=PackedStringArray("engine", "gearbox", "input_filter", "tcs", "steering", "wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr")]
+collision_layer = 4
+collision_mask = 5
+mass = 1210.0
+physics_material_override = SubResource("PhysicsMaterial_71kbo")
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, 0.3, -0.35)
+inertia = Vector3(1800, 2200, 600)
+script = ExtResource("1_3tkd7")
+engine = NodePath("MMT_Physics_Nodes/Drivetrain/Engine")
+gearbox = NodePath("MMT_Physics_Nodes/Drivetrain/Gearbox")
+input_filter = NodePath("MMT_Physics_Nodes/Drivetrain/InputFilter")
+tcs = NodePath("MMT_Physics_Nodes/Drivetrain/TCS")
+steering = NodePath("MMT_Physics_Nodes/Drivetrain/Steering")
+wheel_fl = NodePath("MMT_Physics_Nodes/Wheels/Wheel_FL")
+wheel_fr = NodePath("MMT_Physics_Nodes/Wheels/Wheel_FR")
+wheel_rl = NodePath("MMT_Physics_Nodes/Wheels/Wheel_RL")
+wheel_rr = NodePath("MMT_Physics_Nodes/Wheels/Wheel_RR")
+metadata/_custom_type_script = "uid://dvj3nxiibt1gf"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1630716000]
+transform = Transform3D(-0.9769302, 0, -8.540596e-08, 0, 0.9769302, 0, 8.540596e-08, 0, -0.9769302, 0, -0.2830629, 0.04813534)
+shape = SubResource("ConvexPolygonShape3D_7nokl")
+
+[node name="MMT_Physics_Nodes" type="Node3D" parent="." unique_id=945850069]
+
+[node name="Wheels" type="Node3D" parent="MMT_Physics_Nodes" unique_id=1160038998]
+
+[node name="Wheel_FL" type="Marker3D" parent="MMT_Physics_Nodes/Wheels" unique_id=271730484]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.71, 0.35, -1.3)
+script = ExtResource("2_w1nle")
+long_ray_count = 6
+spring_stiffness = 25000.0
+tire_lat_stiffness = 140000.0
+tire_long_stiffness = 150000.0
+relaxation_length = 0.1
+is_driven = true
+ground_collision_mask = 5
+metadata/_custom_type_script = "uid://2c1j0nwkn6oy"
+
+[node name="Wheel_FR" type="Marker3D" parent="MMT_Physics_Nodes/Wheels" unique_id=429511061]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.71, 0.35, -1.3)
+script = ExtResource("2_w1nle")
+long_ray_count = 6
+spring_stiffness = 25000.0
+tire_lat_stiffness = 140000.0
+tire_long_stiffness = 150000.0
+relaxation_length = 0.1
+is_driven = true
+ground_collision_mask = 5
+metadata/_custom_type_script = "uid://2c1j0nwkn6oy"
+
+[node name="Wheel_RL" type="Marker3D" parent="MMT_Physics_Nodes/Wheels" unique_id=1244555301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.71, 0.35, 1.3)
+script = ExtResource("2_w1nle")
+long_ray_count = 6
+spring_stiffness = 18000.0
+damping = 1500.0
+tire_lat_stiffness = 140000.0
+tire_long_stiffness = 150000.0
+relaxation_length = 0.1
+ground_collision_mask = 5
+wheel_inertia = 1.0
+metadata/_custom_type_script = "uid://2c1j0nwkn6oy"
+
+[node name="Wheel_RR" type="Marker3D" parent="MMT_Physics_Nodes/Wheels" unique_id=350405403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.71, 0.35, 1.3)
+script = ExtResource("2_w1nle")
+long_ray_count = 6
+spring_stiffness = 18000.0
+damping = 1500.0
+tire_lat_stiffness = 140000.0
+tire_long_stiffness = 150000.0
+relaxation_length = 0.1
+ground_collision_mask = 5
+wheel_inertia = 1.0
+metadata/_custom_type_script = "uid://2c1j0nwkn6oy"
+
+[node name="Drivetrain" type="Node3D" parent="MMT_Physics_Nodes" unique_id=2091670043]
+
+[node name="Engine" type="Node" parent="MMT_Physics_Nodes/Drivetrain" unique_id=71000842 node_paths=PackedStringArray("output_node")]
+script = ExtResource("3_f11t7")
+output_node = NodePath("../Gearbox")
+torque_curve = ExtResource("4_2hqnl")
+engine_drag_base = 10.0
+
+[node name="Gearbox" type="Node" parent="MMT_Physics_Nodes/Drivetrain" unique_id=1184206002 node_paths=PackedStringArray("output_node")]
+script = ExtResource("4_8ps3r")
+output_node = NodePath("../DiffFront")
+use_fluid_coupling = true
+engine_idle_rpm = 4500.0
+engine_max_rpm = 6200.0
+shift_up_rpm = 3200.0
+shift_down_rpm = 1400.0
+shift_duration = 0.3
+kickdown_up_rpm = 5600.0
+kickdown_down_rpm = 2800.0
+shift_cooldown = 0.3
+
+[node name="DiffFront" type="Node" parent="MMT_Physics_Nodes/Drivetrain" unique_id=531807157 node_paths=PackedStringArray("output_left", "output_right")]
+script = ExtResource("6_26xap")
+output_left = NodePath("../../Wheels/Wheel_FL")
+output_right = NodePath("../../Wheels/Wheel_FR")
+is_driven = null
+limited_slip_factor = null
+
+[node name="InputFilter" type="Node" parent="MMT_Physics_Nodes/Drivetrain" unique_id=1247916436]
+script = ExtResource("11_oboxw")
+
+[node name="TCS" type="Node" parent="MMT_Physics_Nodes/Drivetrain" unique_id=142286218 node_paths=PackedStringArray("input_filter", "driven_wheels")]
+script = ExtResource("11_qcqm5")
+input_filter = NodePath("../InputFilter")
+driven_wheels = [NodePath("../../Wheels/Wheel_FL"), NodePath("../../Wheels/Wheel_FR")]
+
+[node name="Steering" type="Node" parent="MMT_Physics_Nodes/Drivetrain" unique_id=828559853]
+script = ExtResource("9_64qgb")
+steer_rate_deg_s = 90.0
+speed_sensitivity = 0.045
+
+[node name="SuspensionLinks" type="Node3D" parent="MMT_Physics_Nodes" unique_id=225047093]
+
+[node name="ARB_Front" type="Marker3D" parent="MMT_Physics_Nodes/SuspensionLinks" unique_id=635003764 node_paths=PackedStringArray("left_wheel", "right_wheel")]
+script = ExtResource("7_qw1uf")
+left_wheel = NodePath("../../Wheels/Wheel_FL")
+right_wheel = NodePath("../../Wheels/Wheel_FR")
+stiffness = 18000.0
+metadata/_custom_type_script = "uid://d3n0tpnw4446d"
+
+[node name="ARB_Rear" type="Marker3D" parent="MMT_Physics_Nodes/SuspensionLinks" unique_id=343145199 node_paths=PackedStringArray("left_wheel", "right_wheel")]
+script = ExtResource("7_qw1uf")
+left_wheel = NodePath("../../Wheels/Wheel_RL")
+right_wheel = NodePath("../../Wheels/Wheel_RR")
+stiffness = 12000.0
+metadata/_custom_type_script = "uid://d3n0tpnw4446d"
+
+[node name="MMT_Visual_Nodes" type="Node3D" parent="." unique_id=256695506]
+
+[node name="santana_body" parent="MMT_Visual_Nodes" unique_id=108788462 instance=ExtResource("8_7nokl")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="Cube" parent="MMT_Visual_Nodes/santana_body" index="0" unique_id=1331535035]
+transform = Transform3D(0.9769302, 0, 7.1054274e-15, 0, 0.9769302, 0, -7.1054274e-15, 0, 0.9769302, 4.208125e-09, -0.2830629, -0.04813534)
+surface_material_override/0 = SubResource("StandardMaterial3D_qcqm5")
+
+[node name="WheelVis_FL" type="Node3D" parent="MMT_Visual_Nodes" unique_id=1935708196 node_paths=PackedStringArray("physics_wheel", "hub_node", "wheel_mesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.71, 0.35, -1.3)
+script = ExtResource("8_qx5fr")
+physics_wheel = NodePath("../../MMT_Physics_Nodes/Wheels/Wheel_FL")
+hub_node = NodePath("Hub")
+wheel_mesh = NodePath("Hub/Wheel_Mesh")
+reverse_spin_direction = true
+
+[node name="Hub" type="Node3D" parent="MMT_Visual_Nodes/WheelVis_FL" unique_id=1153171987]
+
+[node name="Wheel_Mesh" type="MeshInstance3D" parent="MMT_Visual_Nodes/WheelVis_FL/Hub" unique_id=494372429]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_2hqnl")
+skeleton = NodePath("../../..")
+
+[node name="Wheel_Mesh2" type="MeshInstance3D" parent="MMT_Visual_Nodes/WheelVis_FL/Hub/Wheel_Mesh" unique_id=1442866610]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.023624241, 0)
+mesh = SubResource("CylinderMesh_qcqm5")
+skeleton = NodePath("../../../..")
+
+[node name="Marker" type="MeshInstance3D" parent="MMT_Visual_Nodes/WheelVis_FL/Hub/Wheel_Mesh" unique_id=30915262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.108462304, 0.06545824, 0)
+mesh = SubResource("CylinderMesh_7nokl")
+skeleton = NodePath("../../../..")
+
+[node name="WheelVis_RL" type="Node3D" parent="MMT_Visual_Nodes" unique_id=946481037 node_paths=PackedStringArray("physics_wheel", "hub_node", "wheel_mesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.71, 0.35, 1.3)
+script = ExtResource("8_qx5fr")
+physics_wheel = NodePath("../../MMT_Physics_Nodes/Wheels/Wheel_RL")
+hub_node = NodePath("Hub")
+wheel_mesh = NodePath("Hub/Wheel_Mesh")
+reverse_spin_direction = true
+
+[node name="Hub" type="Node3D" parent="MMT_Visual_Nodes/WheelVis_RL" unique_id=740134335]
+
+[node name="Wheel_Mesh" type="MeshInstance3D" parent="MMT_Visual_Nodes/WheelVis_RL/Hub" unique_id=372105914]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_2hqnl")
+skeleton = NodePath("../../..")
+
+[node name="Wheel_Mesh2" type="MeshInstance3D" parent="MMT_Visual_Nodes/WheelVis_RL/Hub/Wheel_Mesh" unique_id=275378339]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.023624241, 0)
+mesh = SubResource("CylinderMesh_qcqm5")
+skeleton = NodePath("../../../..")
+
+[node name="Marker" type="MeshInstance3D" parent="MMT_Visual_Nodes/WheelVis_RL/Hub/Wheel_Mesh" unique_id=12706265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.108462304, 0.06545824, 0)
+mesh = SubResource("CylinderMesh_7nokl")
+skeleton = NodePath("../../../..")
+
+[node name="WheelVis_FR" type="Node3D" parent="MMT_Visual_Nodes" unique_id=795136055 node_paths=PackedStringArray("physics_wheel", "hub_node", "wheel_mesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.71, 0.35, -1.3)
+script = ExtResource("8_qx5fr")
+physics_wheel = NodePath("../../MMT_Physics_Nodes/Wheels/Wheel_FR")
+hub_node = NodePath("Hub")
+wheel_mesh = NodePath("Hub/Wheel_Mesh")
+reverse_spin_direction = true
+
+[node name="Hub" type="Node3D" parent="MMT_Visual_Nodes/WheelVis_FR" unique_id=801704122]
+
+[node name="Wheel_Mesh" type="MeshInstance3D" parent="MMT_Visual_Nodes/WheelVis_FR/Hub" unique_id=903526011]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_2hqnl")
+skeleton = NodePath("../../..")
+
+[node name="Wheel_Mesh2" type="MeshInstance3D" parent="MMT_Visual_Nodes/WheelVis_FR/Hub/Wheel_Mesh" unique_id=1073234737]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01374054, 0)
+mesh = SubResource("CylinderMesh_qcqm5")
+skeleton = NodePath("../../../..")
+
+[node name="Marker" type="MeshInstance3D" parent="MMT_Visual_Nodes/WheelVis_FR/Hub/Wheel_Mesh" unique_id=2070671766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.108462304, -0.060110867, 0)
+mesh = SubResource("CylinderMesh_7nokl")
+skeleton = NodePath("../../../..")
+
+[node name="WheelVis_RR" type="Node3D" parent="MMT_Visual_Nodes" unique_id=974604352 node_paths=PackedStringArray("physics_wheel", "hub_node", "wheel_mesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.71, 0.35, 1.3)
+script = ExtResource("8_qx5fr")
+physics_wheel = NodePath("../../MMT_Physics_Nodes/Wheels/Wheel_RR")
+hub_node = NodePath("Hub")
+wheel_mesh = NodePath("Hub/Wheel_Mesh")
+reverse_spin_direction = true
+
+[node name="Hub" type="Node3D" parent="MMT_Visual_Nodes/WheelVis_RR" unique_id=1466010709]
+
+[node name="Wheel_Mesh" type="MeshInstance3D" parent="MMT_Visual_Nodes/WheelVis_RR/Hub" unique_id=2099669726]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_2hqnl")
+skeleton = NodePath("../../..")
+
+[node name="Wheel_Mesh2" type="MeshInstance3D" parent="MMT_Visual_Nodes/WheelVis_RR/Hub/Wheel_Mesh" unique_id=1114679813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01374054, 0)
+mesh = SubResource("CylinderMesh_qcqm5")
+skeleton = NodePath("../../../..")
+
+[node name="Marker" type="MeshInstance3D" parent="MMT_Visual_Nodes/WheelVis_RR/Hub/Wheel_Mesh" unique_id=1650228850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.108462304, -0.060110867, 0)
+mesh = SubResource("CylinderMesh_7nokl")
+skeleton = NodePath("../../../..")
+
+[node name="MMTDebugDisplay" type="Control" parent="." unique_id=182419000]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("5_8ps3r")
+anchor_position = 0
+column_width = 250
+viz_sections = 135
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=1079935575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3242531, -0.35)
+
+[editable path="MMT_Visual_Nodes/santana_body"]

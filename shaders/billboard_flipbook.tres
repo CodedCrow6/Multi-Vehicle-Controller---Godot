@@ -1,0 +1,34 @@
+[gd_resource type="VisualShader" format=3 uid="uid://b21i33lcshyam"]
+
+[ext_resource type="Script" uid="uid://cps6313bdh0w3" path="res://addons/vs_plugin/utility/flipbook.gd" id="1_ndcg6"]
+
+[sub_resource type="VisualShaderNodeTexture2DParameter" id="VisualShaderNodeTexture2DParameter_qcb4k"]
+parameter_name = "TexFlipbook"
+texture_type = 1
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_2cl8b"]
+expanded_output_ports = [0]
+source = 5
+
+[sub_resource type="VisualShaderNodeBillboard" id="VisualShaderNodeBillboard_1qpsm"]
+keep_scale = true
+
+[sub_resource type="VisualShaderNodeCustom" id="VisualShaderNodeCustom_2l3qk"]
+default_input_values = [1, 1.0]
+initialized = true
+script = ExtResource("1_ndcg6")
+
+[resource]
+flags/unshaded = true
+nodes/vertex/0/position = Vector2(240, 180)
+nodes/vertex/2/node = SubResource("VisualShaderNodeBillboard_1qpsm")
+nodes/vertex/2/position = Vector2(-280, 600)
+nodes/vertex/3/node = SubResource("VisualShaderNodeCustom_2l3qk")
+nodes/vertex/3/position = Vector2(-280, 360)
+nodes/vertex/connections = PackedInt32Array(2, 0, 0, 10, 3, 0, 0, 4)
+nodes/fragment/0/position = Vector2(320, 320)
+nodes/fragment/3/node = SubResource("VisualShaderNodeTexture2DParameter_qcb4k")
+nodes/fragment/3/position = Vector2(-760, 200)
+nodes/fragment/4/node = SubResource("VisualShaderNodeTexture_2cl8b")
+nodes/fragment/4/position = Vector2(-200, 240)
+nodes/fragment/connections = PackedInt32Array(3, 0, 4, 2, 4, 0, 0, 0, 4, 4, 0, 1)

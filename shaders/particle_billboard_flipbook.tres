@@ -1,0 +1,69 @@
+[gd_resource type="VisualShader" format=3 uid="uid://crx52mdtt63ua"]
+
+[ext_resource type="Script" uid="uid://cg6b033msi1fg" path="res://addons/vs_plugin/utility/lerpframe.gd" id="1_qm7y4"]
+[ext_resource type="Script" uid="uid://cps6313bdh0w3" path="res://addons/vs_plugin/utility/flipbook.gd" id="2_ktn1p"]
+
+[sub_resource type="VisualShaderNodeVectorDecompose" id="VisualShaderNodeVectorDecompose_y3jpk"]
+default_input_values = [0, Quaternion(0, 0, 0, 0)]
+op_type = 2
+
+[sub_resource type="VisualShaderNodeTexture2DParameter" id="VisualShaderNodeTexture2DParameter_hn860"]
+parameter_name = "TexFlowMap"
+texture_type = 2
+texture_repeat = 2
+
+[sub_resource type="VisualShaderNodeVaryingGetter" id="VisualShaderNodeVaryingGetter_ohkpw"]
+varying_name = "LerpFrameData"
+varying_type = 4
+
+[sub_resource type="VisualShaderNodeReroute" id="VisualShaderNodeReroute_acuch"]
+default_input_values = [0, Vector4(0, 0, 0, 0)]
+port_type = 5
+
+[sub_resource type="VisualShaderNodeReroute" id="VisualShaderNodeReroute_nd646"]
+port_type = 8
+
+[sub_resource type="VisualShaderNodeTexture2DParameter" id="VisualShaderNodeTexture2DParameter_j4rjd"]
+parameter_name = "TexFlipbook"
+texture_type = 1
+texture_repeat = 2
+
+[sub_resource type="VisualShaderNodeCustom" id="VisualShaderNodeCustom_0eu60"]
+initialized = true
+script = ExtResource("1_qm7y4")
+
+[sub_resource type="VisualShaderNodeVaryingSetter" id="VisualShaderNodeVaryingSetter_11qbe"]
+varying_name = "LerpFrameData"
+varying_type = 4
+
+[sub_resource type="VisualShaderNodeCustom" id="VisualShaderNodeCustom_hhws3"]
+default_input_values = [1, 1.0]
+initialized = true
+script = ExtResource("2_ktn1p")
+
+[resource]
+flags/unshaded = true
+flags/shadows_disabled = true
+varyings/LerpFrameData = "0,4"
+nodes/vertex/0/position = Vector2(540, 140)
+nodes/vertex/5/node = SubResource("VisualShaderNodeVaryingSetter_11qbe")
+nodes/vertex/5/position = Vector2(106.666664, 413.33334)
+nodes/vertex/6/node = SubResource("VisualShaderNodeCustom_hhws3")
+nodes/vertex/6/position = Vector2(-280, 140)
+nodes/vertex/connections = PackedInt32Array(6, 0, 0, 4, 6, 1, 5, 0)
+nodes/fragment/0/position = Vector2(1700, 200)
+nodes/fragment/3/node = SubResource("VisualShaderNodeTexture2DParameter_j4rjd")
+nodes/fragment/3/position = Vector2(186.66667, 413.33334)
+nodes/fragment/9/node = SubResource("VisualShaderNodeCustom_0eu60")
+nodes/fragment/9/position = Vector2(860, 620)
+nodes/fragment/10/node = SubResource("VisualShaderNodeVectorDecompose_y3jpk")
+nodes/fragment/10/position = Vector2(1226.6666, 586.6667)
+nodes/fragment/11/node = SubResource("VisualShaderNodeTexture2DParameter_hn860")
+nodes/fragment/11/position = Vector2(173.33333, 786.6667)
+nodes/fragment/12/node = SubResource("VisualShaderNodeVaryingGetter_ohkpw")
+nodes/fragment/12/position = Vector2(653.3333, 506.66666)
+nodes/fragment/13/node = SubResource("VisualShaderNodeReroute_acuch")
+nodes/fragment/13/position = Vector2(1240, 220)
+nodes/fragment/14/node = SubResource("VisualShaderNodeReroute_nd646")
+nodes/fragment/14/position = Vector2(760, 1000)
+nodes/fragment/connections = PackedInt32Array(9, 0, 10, 0, 3, 0, 9, 1, 12, 0, 9, 0, 9, 0, 13, 0, 11, 0, 14, 0, 14, 0, 9, 2, 13, 0, 0, 0, 10, 3, 0, 1)

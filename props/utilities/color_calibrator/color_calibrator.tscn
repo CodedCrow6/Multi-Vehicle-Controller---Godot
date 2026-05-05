@@ -1,0 +1,17 @@
+[gd_scene load_steps=7 format=3 uid="uid://begqleyldm0re"]
+
+[ext_resource type="PackedScene" uid="uid://bwik63uh0dpxg" path="res://props/utilities/color_calibrator/color_calibrator.glb" id="1_yl7gk"]
+[ext_resource type="Material" uid="uid://de5ou3bc2qrmi" path="res://props/utilities/color_calibrator/1.material" id="2_tecqy"]
+[ext_resource type="Material" uid="uid://ngdx0p31gti" path="res://props/utilities/color_calibrator/2.material" id="3_psg6c"]
+[ext_resource type="Material" uid="uid://c1i4rk0y434c8" path="res://props/utilities/color_calibrator/3.material" id="4_so3e8"]
+[ext_resource type="Material" uid="uid://bifcat4q0rn2r" path="res://props/utilities/color_calibrator/4.material" id="5_5pski"]
+[ext_resource type="Material" uid="uid://pbaqk6yiw3qa" path="res://props/utilities/color_calibrator/5.material" id="6_7ktar"]
+
+[node name="color_calibrator" instance=ExtResource("1_yl7gk")]
+
+[node name="SM_ColorCalibrator" parent="." index="0"]
+surface_material_override/0 = ExtResource("2_tecqy")
+surface_material_override/1 = ExtResource("3_psg6c")
+surface_material_override/2 = ExtResource("4_so3e8")
+surface_material_override/3 = ExtResource("5_5pski")
+surface_material_override/4 = ExtResource("6_7ktar")

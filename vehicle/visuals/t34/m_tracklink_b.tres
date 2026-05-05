@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://pqpqau5n7g0y"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_pa56x"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_x5rol"]
+noise = SubResource("FastNoiseLite_pa56x")
+
+[resource]
+albedo_color = Color(0.49127835, 0.51867515, 0.47555822, 1)
+metallic = 0.78
+roughness_texture = SubResource("NoiseTexture2D_x5rol")

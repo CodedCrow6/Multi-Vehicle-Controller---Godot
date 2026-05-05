@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bjdth3br2jhd0"]
+
+[ext_resource type="Script" uid="uid://bo5xepy4puxp0" path="res://levels/main_menu.gd" id="1_0ettg"]
+[ext_resource type="Script" uid="uid://dlgxwpy05m780" path="res://vehicle/mmt_engine_component.gd" id="2_duh7t"]
+
+[node name="MainMenu" type="Control" unique_id=1507437711]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0ettg")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=220838932]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -28.0
+offset_top = -50.5
+offset_right = 28.0
+offset_bottom = 50.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1837624749]
+layout_mode = 2
+
+[node name="SedanButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=321269008]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 33
+text = "Sedan"
+
+[node name="TankButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=950831857]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 33
+text = "Tank"
+
+[node name="RotorcraftButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1959628475]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 33
+text = "Rotorcraft"
+
+[node name="MMTEngineComponentTEMP" type="Node" parent="." unique_id=554130463]
+script = ExtResource("2_duh7t")
+metadata/_custom_type_script = "uid://dlgxwpy05m780"

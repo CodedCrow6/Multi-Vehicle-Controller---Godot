@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://co8h2rvc6sp6t"]
+
+[ext_resource type="Shader" uid="uid://dn22ie4asmsk" path="res://shaders/world_space_shader.gdshader" id="1_g7cwt"]
+[ext_resource type="Texture2D" uid="uid://dw1aasqjd0rds" path="res://textures/checker_mask_01.png" id="2_iu7i1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h6bv6"]
+render_priority = 0
+shader = ExtResource("1_g7cwt")
+shader_parameter/checker_tex = ExtResource("2_iu7i1")
+shader_parameter/color = Color(0.7078013, 0.6627393, 0.97251755, 1)
+
+[node name="Block" type="CSGBox3D" unique_id=396333609]
+use_collision = true
+size = Vector3(7.3, 3.3, 7.3)
+material = SubResource("ShaderMaterial_h6bv6")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=710953904]
+transform = Transform3D(0.6810021, 0, 0.73228145, 0, 1, 0, -0.73228145, 0, 0.6810021, 3.6511369, -0.0061380863, -3.7946868)
+operation = 2
+use_collision = true
+size = Vector3(1.8614259, 3.8158937, 2.463965)
+material = SubResource("ShaderMaterial_h6bv6")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=2118209940]
+transform = Transform3D(0.94183487, 0, -0.3360763, 0, 1, 0, 0.3360763, 0, 0.94183487, 4.280524, -0.0061380863, 3.228435)
+operation = 2
+use_collision = true
+size = Vector3(1.8614259, 3.8158937, 2.463965)
+material = SubResource("ShaderMaterial_h6bv6")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=949296605]
+transform = Transform3D(0.47155076, 0, -0.8818391, 0, 1, 0, 0.8818391, 0, 0.47155076, -3.2616782, -0.006256342, -3.9781027)
+operation = 2
+use_collision = true
+size = Vector3(1.8614259, 3.8158937, 2.463965)
+material = SubResource("ShaderMaterial_h6bv6")

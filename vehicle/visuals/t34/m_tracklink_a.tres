@@ -1,0 +1,24 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://d1doirlgt0hcx"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_0ap1f"]
+frequency = 0.0377
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_2plo7"]
+height = 26
+noise = SubResource("FastNoiseLite_0ap1f")
+invert = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_kricd"]
+seed = 24
+frequency = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_0ap1f"]
+height = 9
+noise = SubResource("FastNoiseLite_kricd")
+
+[resource]
+albedo_color = Color(0.8100749, 0.822875, 0.7999331, 1)
+albedo_texture = SubResource("NoiseTexture2D_2plo7")
+metallic = 0.89
+roughness = 0.81
+roughness_texture = SubResource("NoiseTexture2D_0ap1f")

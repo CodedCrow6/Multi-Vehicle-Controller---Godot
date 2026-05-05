@@ -1,0 +1,203 @@
+[gd_scene format=3 uid="uid://siksu0me0nx2"]
+
+[ext_resource type="Script" uid="uid://bg1uumow1db1e" path="res://vehicle/mmt_heli_body.gd" id="1_8gxkt"]
+[ext_resource type="Script" uid="uid://duhwi13gsxrdt" path="res://vehicle/mmt_rotor_component.gd" id="3_fuhsg"]
+[ext_resource type="Script" uid="uid://86qg5prdovy4" path="res://vehicle/mmt_turboshaft_component.gd" id="3_wtahu"]
+[ext_resource type="Script" uid="uid://bxbpurp7h0egh" path="res://vehicle/mmt_heli_transmission_component.gd" id="4_0ker0"]
+[ext_resource type="Script" uid="uid://cytk77f555c18" path="res://vehicle/mmt_heli_input_filter.gd" id="5_0ker0"]
+[ext_resource type="ArrayMesh" uid="uid://cwxuxhtreccse" path="res://vehicle/visuals/mh6/mh6_fuselage.tres" id="6_fuhsg"]
+[ext_resource type="Script" uid="uid://c73iu6bvrwltg" path="res://vehicle/mmt_heli_debug_display.gd" id="7_xd7dg"]
+[ext_resource type="ArrayMesh" uid="uid://c2u2mcgr46bh3" path="res://vehicle/visuals/mh6/mh6_main_rotor.tres" id="8_a4yti"]
+[ext_resource type="Script" uid="uid://cpxklpgafpclj" path="res://vehicle/mmt_com_component.gd" id="8_q2luy"]
+[ext_resource type="Script" uid="uid://d1rey4mkwjjf2" path="res://vehicle/visuals/mmt_rotor_visual.gd" id="8_sjagd"]
+[ext_resource type="ArrayMesh" uid="uid://cfcr6cjca3okr" path="res://vehicle/visuals/mh6/mh6_trail_rotor.tres" id="9_1ge7n"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_fuhsg"]
+points = PackedVector3Array(1.3188671, 0.19017676, 2.8894954, 1.0696459, -0.05901988, 1.6433902, 1.3188671, -0.05901988, 1.6433902, 1.0696459, 0.4394222, 2.6401522, 1.0696459, -0.05901988, 2.5156028, 1.3188671, 0.19017676, 1.6433902, 1.3188671, 0.4394222, 2.6401522, 1.0696459, 0.19017676, 1.6433902, 1.3188671, -0.05901988, 2.5156028, 1.0696459, 0.4394222, 2.8894954, 1.0696459, 0.19017676, 2.8894954, 1.3188671, 0.4394222, 2.8894954, 1.0696459, 0.06560284, 2.764824)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_xd7dg"]
+points = PackedVector3Array(0.9450842, 0.06554188, 1.2693634, 1.3188548, 0.1902012, 1.6432681, 0.8204737, 0.68869203, 1.3939495, 1.3188548, 0.1902012, 0.8954587, 1.0695728, -0.059117436, 1.6432681, 0.6958022, 0.56403273, 1.020118, 1.3188548, -0.059117436, 0.8954587, 1.0695728, -0.059117436, 0.8954587, 0.6958022, 0.4393734, 1.3939495, 1.3188548, -0.059117436, 1.6432681, 0.8204737, 0.68869203, 1.020118, 0.6958022, 0.68869203, 1.3939495, 1.0695728, 0.1902012, 1.6432681, 0.6958022, 0.4393734, 1.1447773, 1.0695728, 0.1902012, 0.8954587, 0.6958022, 0.68869203, 1.020118)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_q2luy"]
+points = PackedVector3Array(1.3188671, 0.19015238, 0.8954587, 1.0696459, -0.05911745, 0.27228415, 1.3188671, -0.05911745, 0.27228415, 1.0696459, -0.05911745, 0.8954587, 1.0696459, 0.19015238, 0.27228415, 1.3188671, 0.19015238, 0.27228415, 1.3188671, -0.05911745, 0.8954587, 1.0696459, 0.19015238, 0.8954587)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_a4yti"]
+points = PackedVector3Array(0.9450842, 0.56403273, 0.14760041, 0.6958022, 0.4393734, -0.22625554, 0.6958022, 0.4393734, 0.023014292, 1.3188548, -0.059117436, -0.22625554, 1.0695728, -0.059117436, 0.27228412, 0.9450842, 0.68869203, -0.22625554, 1.3188548, 0.1902012, 0.27228412, 1.0695728, -0.059117436, -0.22625554, 1.3188548, 0.1902012, -0.22625554, 0.6958022, 0.68869203, 0.023014292, 1.3188548, -0.059117436, 0.27228412, 0.9450842, 0.68869203, 0.023014292, 0.6958022, 0.68869203, -0.22625554, 0.8204737, 0.56403273, 0.14760041, 0.9450842, 0.06554188, -0.10162062, 1.0695728, 0.1902012, 0.27228412)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_1ge7n"]
+points = PackedVector3Array(-1.0491476, 0.19017676, 2.889617, -1.2983688, -0.05901988, 1.5189013, -1.0491476, -0.05901988, 1.5189013, -1.0491476, 0.4394222, 2.6401644, -1.2983688, -0.05901988, 2.515505, -1.2983688, 0.4394222, 2.889617, -1.2983688, 0.19017676, 1.5189013, -1.0491476, 0.19017676, 1.5189013, -1.0491476, -0.05901988, 2.515505, -1.2983688, 0.19017676, 2.889617, -1.2983688, 0.4394222, 2.6401644, -1.0491476, 0.4394222, 2.889617, -1.2983688, 0.06560284, 2.7648237)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_sjagd"]
+points = PackedVector3Array(-0.9245859, 0.4393734, 1.5185723, -1.2984174, -0.059117436, 0.89551973, -1.2984174, -0.059117436, 1.5185723, -1.0490744, -0.059117436, 0.89551973, -0.9245859, 0.68869203, 1.1448017, -0.6753038, 0.4393734, 1.3939008, -0.6753038, 0.68869203, 1.0201912, -1.0490744, -0.059117436, 1.5185723, -1.2984174, 0.1902012, 0.89551973, -1.2984174, 0.1902012, 1.5185723, -0.9245859, 0.68869203, 1.3939008, -0.6753038, 0.68869203, 1.3939008, -0.6753038, 0.4393734, 1.1448017, -1.0490744, 0.1902012, 0.89551973, -0.79997534, 0.68869203, 1.0201912, -0.6753038, 0.56403273, 1.0201912)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_aw3bn"]
+points = PackedVector3Array(-1.0491476, 0.19015238, 0.8954587, -1.2983688, -0.05911745, 0.14772236, -1.0491476, -0.05911745, 0.14772236, -1.2983688, -0.05911745, 0.8954587, -1.2983688, 0.19015238, 0.14772236, -1.0491476, 0.19015238, 0.14772236, -1.0491476, -0.05911745, 0.8954587, -1.2983688, 0.19015238, 0.8954587)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_iauvy"]
+points = PackedVector3Array(-0.6753038, 0.68869203, 0.022989888, -1.2984174, -0.059117436, -0.22625554, -1.2984174, -0.059117436, 0.1476492, -1.0490744, -0.059117436, -0.22625554, -0.9245859, 0.68869203, -0.22625554, -1.2984174, 0.1902012, 0.1476492, -0.79997534, 0.3147873, 0.1476492, -0.6753038, 0.4393734, -0.22625554, -1.0490744, -0.059117436, 0.1476492, -0.9245859, 0.56403273, 0.1476492, -1.2984174, 0.1902012, -0.22625554, -0.9245859, 0.68869203, 0.022989888, -0.6753038, 0.68869203, -0.22625554, -0.6753038, 0.4393734, 0.022989888)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_aujpp"]
+points = PackedVector3Array(-0.6752429, 0.5640571, 1.3939008, 0.6957412, 0.6886677, 1.3939008, 0.57106966, 0.6886677, 1.6431706, -0.5504372, 0.6886677, 0.52155393, 0.6957412, 0.5640571, -0.22625554, 0.57106966, 0.5640571, 1.6431706, 0.6957412, 0.6886677, -0.22625554, -0.4257657, 0.6886677, 1.7679031, -0.5504372, 0.5640571, 0.52155393, -0.4257657, 0.5640571, 1.7679031, -0.6752429, 0.6886677, 1.0198984, 0.44639817, 0.5640571, 1.7679031, 0.6957412, 0.5640571, 1.3939008, 0.57106966, 0.6886677, -0.22625554, 0.44639817, 0.6886677, 1.7679031, -0.6752429, 0.6886677, 1.3939008, 0.57106966, 0.5640571, -0.22625554, -0.6752429, 0.5640571, 1.0198984)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_hh6um"]
+points = PackedVector3Array(0.19720154, 2.5582156, -2.7189538, -0.1767032, 2.0596762, -3.3419576, -0.1767032, 2.1843598, -3.840668, 0.19720154, 2.0596762, -3.3419576, 0.19720154, 2.5582156, -3.840668, -0.1767032, 2.5582156, -2.7189538, 0.19720154, 2.0596762, -2.7189538, -0.1767032, 2.5582156, -3.840668, -0.1767032, 2.0596762, -2.7189538, 0.19720154, 2.1843598, -3.840668)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_q1d3r"]
+points = PackedVector3Array(-0.3013381, 1.4365017, -4.463684, 0.19720152, 2.5580084, -3.8406682, -0.052068293, 3.43027, -4.2147317, 0.19720152, 2.3091533, -4.5884047, -0.3013381, 3.43027, -4.83765, -0.3013381, 2.5580084, -3.8406682, -0.052068293, 1.4365017, -4.090011, -0.052068293, 3.43027, -4.83765, -0.3013381, 3.43027, -4.2147317, 0.19720152, 2.1844332, -3.8406682, -0.3013381, 1.4365017, -4.090011, -0.052068293, 1.4365017, -4.463684, -0.3013381, 2.1844332, -3.8406682, 0.19720152, 2.5580084, -4.5884047, -0.052068293, 3.3057446, -4.83765, -0.3013381, 2.9319742, -3.9653885, 0.19720152, 2.1844332, -4.339159, -0.3013381, 3.3057446, -4.83765, -0.052068293, 2.9319742, -3.9653885)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_pdb6t"]
+points = PackedVector3Array(0.8355642, 1.5904495, 1.5487509, 0.19709171, 2.5579596, -2.7189538, 0.82020533, 0.6889117, -0.2256212, -0.813316, 1.0420763, 1.5452517, -0.30103317, 2.8071806, 0.6459692, -0.30103317, 2.0595176, -2.4694157, 0.41339183, 0.7736294, 1.9721872, 0.6955826, 2.3087387, 1.5185845, -0.79970706, 0.6889117, -0.2256212, -0.92451274, 2.0595176, 1.3935591, -0.30103317, 2.9316814, -1.2232617, 0.32171443, 2.9316814, -1.2232617, 0.19709171, 2.0595176, -2.7189538, 0.30314976, 1.2246903, 2.359708, -0.6172415, 0.78355765, 1.8383223, -0.30103317, 2.5579596, -2.4694157, -0.30103317, 2.3087387, 2.0171485, -0.79970706, 1.9347973, 2.0171485, 0.784048, 1.9133587, 0.9299495, 0.32171443, 2.3087387, 2.0171485, 0.7352069, 1.0298558, 1.9062469, -0.4010449, 1.457882, 2.3679392, 0.32171443, 2.8071806, 0.14740516, -0.17641044, 2.0595176, -2.7189538, 0.72463375, 1.70068, 1.8769631, -0.5021832, 1.0131683, 2.176838, -0.04290337, 1.169895, -1.1693119, 0.302654, 1.576533, 2.3555422, 0.82020533, 0.81363195, -0.2256212, -0.5502786, 2.3087387, 1.7676103, 0.8345339, 1.0414051, 1.4368936, 0.631444, 0.7938593, 1.8188581)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_gxxhc"]
+points = PackedVector3Array(0.6953752, 3.929102, -4.46394, -1.2981979, 3.680003, -5.087017, -1.2981979, 3.929102, -5.087017, 0.8200833, 3.680003, -5.087017, -0.30119175, 3.4307208, -4.3392076, -1.2981979, 4.0538344, -4.5885262, 0.94479144, 4.0538344, -4.9622846, 0.94479144, 3.5553923, -4.5885262, -0.052214675, 3.4307208, -4.8376985, -1.2981979, 3.5553923, -4.5885262, 0.94479144, 4.0538344, -4.5885262, -0.30119175, 3.8044913, -4.3392076, -1.2981979, 3.680003, -4.46394, -1.2981979, 4.0538344, -4.9622846, 0.94479144, 3.680003, -4.46394, 0.8200833, 3.929102, -5.087017, 0.94479144, 3.5553923, -4.8376985, -1.2981979, 3.5553923, -4.8376985, -0.052214675, 3.4307208, -4.3392076, -0.30119175, 3.4307208, -4.8376985, -0.052214675, 3.8044913, -4.3392076, -1.2981979, 3.8044913, -4.46394, 0.94479144, 3.8044913, -4.46394, -1.0487816, 3.929102, -4.46394, 0.94479144, 3.680003, -4.9622846)
+
+[node name="MMTHeliBody" type="RigidBody3D" unique_id=1971122228 node_paths=PackedStringArray("turboshaft", "transmission", "main_rotor", "tail_rotor", "input_mixer", "com_node")]
+collision_layer = 4
+collision_mask = 5
+mass = 1200.0
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, 1.5, -0.5)
+inertia = Vector3(1500, 2500, 1500)
+script = ExtResource("1_8gxkt")
+turboshaft = NodePath("MMT_Physics_Nodes/Drivetrain/Turboshaft")
+transmission = NodePath("MMT_Physics_Nodes/Drivetrain/Transmission")
+main_rotor = NodePath("MMT_Physics_Nodes/Rotors/MainRotor")
+tail_rotor = NodePath("MMT_Physics_Nodes/Rotors/TailRotor")
+input_mixer = NodePath("MMT_Physics_Nodes/Drivetrain/InputFilter")
+com_node = NodePath("MMTCoMComponent")
+custom_com_offset = Vector3(0, 0, 0)
+fuselage_drag_coeff = 0.8
+base_pitch_roll_damp = 30.0
+rotor_aero_damp_scale = 250.0
+metadata/_custom_type_script = "uid://bg1uumow1db1e"
+
+[node name="MMTCoMComponent" type="Marker3D" parent="." unique_id=98677893]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.422, -0.321)
+script = ExtResource("8_q2luy")
+metadata/_custom_type_script = "uid://cpxklpgafpclj"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=107563802]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+mesh = ExtResource("6_fuhsg")
+
+[node name="CollisionShape3D13" type="CollisionShape3D" parent="." unique_id=1147843472]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_fuhsg")
+
+[node name="CollisionShape3D12" type="CollisionShape3D" parent="." unique_id=1533261651]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_xd7dg")
+
+[node name="CollisionShape3D11" type="CollisionShape3D" parent="." unique_id=602488259]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_q2luy")
+
+[node name="CollisionShape3D10" type="CollisionShape3D" parent="." unique_id=256044606]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_a4yti")
+
+[node name="CollisionShape3D9" type="CollisionShape3D" parent="." unique_id=338741925]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_1ge7n")
+
+[node name="CollisionShape3D8" type="CollisionShape3D" parent="." unique_id=32564528]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_sjagd")
+
+[node name="CollisionShape3D7" type="CollisionShape3D" parent="." unique_id=761962629]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_aw3bn")
+
+[node name="CollisionShape3D6" type="CollisionShape3D" parent="." unique_id=1760715137]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_iauvy")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="." unique_id=293124783]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_aujpp")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="." unique_id=102525536]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_hh6um")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="." unique_id=837943056]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_q1d3r")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=610057537]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_pdb6t")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=387572871]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_gxxhc")
+
+[node name="MMT_Physics_Nodes" type="Node3D" parent="." unique_id=590442731]
+
+[node name="Rotors" type="Node3D" parent="MMT_Physics_Nodes" unique_id=1937946959]
+
+[node name="MainRotor" type="Marker3D" parent="MMT_Physics_Nodes/Rotors" unique_id=1940462087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7256348, -0.32068735)
+script = ExtResource("3_fuhsg")
+cyclic_lag_rate = 30.0
+reference_hover_rpm = 470.0
+max_lift_force = 18000.0
+metadata/_custom_type_script = "uid://duhwi13gsxrdt"
+
+[node name="TailRotor" type="Marker3D" parent="MMT_Physics_Nodes/Rotors" unique_id=552682381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11087276, 2.416442, 4.46485)
+script = ExtResource("3_fuhsg")
+rotor_type = 1
+rotor_radius = 0.7
+rotor_inertia = 5.0
+cyclic_lag_rate = 15.0
+reference_hover_rpm = 2000.0
+max_lift_force = 6000.0
+profile_drag_torque = 80.0
+induced_drag_torque = 120.0
+metadata/_custom_type_script = "uid://duhwi13gsxrdt"
+
+[node name="Drivetrain" type="Node3D" parent="MMT_Physics_Nodes" unique_id=1249030491]
+
+[node name="Turboshaft" type="Node" parent="MMT_Physics_Nodes/Drivetrain" unique_id=775148251 node_paths=PackedStringArray("output_node")]
+script = ExtResource("3_wtahu")
+output_node = NodePath("../Transmission")
+metadata/_custom_type_script = "uid://86qg5prdovy4"
+
+[node name="Transmission" type="Node" parent="MMT_Physics_Nodes/Drivetrain" unique_id=1270771425 node_paths=PackedStringArray("main_rotor", "tail_rotor")]
+script = ExtResource("4_0ker0")
+main_rotor = NodePath("../../Rotors/MainRotor")
+tail_rotor = NodePath("../../Rotors/TailRotor")
+metadata/_custom_type_script = "uid://bxbpurp7h0egh"
+
+[node name="InputFilter" type="Node" parent="MMT_Physics_Nodes/Drivetrain" unique_id=326630804]
+script = ExtResource("5_0ker0")
+metadata/_custom_type_script = "uid://cytk77f555c18"
+
+[node name="MMT_Visual_Nodes" type="Node3D" parent="." unique_id=1347493390]
+
+[node name="MainRotorVisual" type="Node3D" parent="MMT_Visual_Nodes" unique_id=1154450581 node_paths=PackedStringArray("target_rotor", "solid_mesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7256348, -0.32068735)
+script = ExtResource("8_sjagd")
+target_rotor = NodePath("../../MMT_Physics_Nodes/Rotors/MainRotor")
+tilt_visual_multiplier = 1.0
+solid_mesh = NodePath("MeshInstance3D")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MMT_Visual_Nodes/MainRotorVisual" unique_id=971640046]
+mesh = ExtResource("8_a4yti")
+
+[node name="TailRotorVisual" type="Node3D" parent="MMT_Visual_Nodes" unique_id=511708996 node_paths=PackedStringArray("target_rotor", "solid_mesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11087276, 2.416442, 4.46485)
+script = ExtResource("8_sjagd")
+target_rotor = NodePath("../../MMT_Physics_Nodes/Rotors/TailRotor")
+spin_axis = 0
+solid_mesh = NodePath("MeshInstance3D")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MMT_Visual_Nodes/TailRotorVisual" unique_id=202997653]
+mesh = ExtResource("9_1ge7n")
+
+[node name="MMTDebugDisplay" type="Control" parent="." unique_id=2080056033]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("7_xd7dg")
+column_width = 220

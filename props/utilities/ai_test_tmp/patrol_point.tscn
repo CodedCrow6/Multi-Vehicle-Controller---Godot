@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dw7ii1moma2lq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udnnq"]
+transparency = 1
+albedo_color = Color(0.827451, 0.827451, 0, 0.7411765)
+
+[sub_resource type="SphereMesh" id="SphereMesh_1b4ja"]
+material = SubResource("StandardMaterial3D_udnnq")
+radius = 0.2
+height = 0.4
+
+[node name="PatrolPoint" type="Marker3D" unique_id=1935539085 groups=["patrol_point"]]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=355485359]
+mesh = SubResource("SphereMesh_1b4ja")

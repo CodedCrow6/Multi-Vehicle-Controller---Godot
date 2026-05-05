@@ -1,0 +1,516 @@
+[gd_scene format=3 uid="uid://g5ue4cqwnfo2"]
+
+[ext_resource type="Script" uid="uid://cq54xbg85qpef" path="res://vehicle/mmt_tank.gd" id="1_k1eck"]
+[ext_resource type="ArrayMesh" uid="uid://2ypvyx6qvgb6" path="res://vehicle/visuals/t34/t34_body.tres" id="2_ycji8"]
+[ext_resource type="Script" uid="uid://d2ofc12bt2q7x" path="res://vehicle/MMTTrackComponent.cs" id="3_bi2e4"]
+[ext_resource type="Script" uid="uid://bdwfqu0nrptex" path="res://vehicle/MMTRoadWheelComponent.cs" id="4_qlcvx"]
+[ext_resource type="Script" uid="uid://y61un66as6j1" path="res://vehicle/MMTEngineComponent.cs" id="5_00kkr"]
+[ext_resource type="Script" uid="uid://c4swdyskbitlo" path="res://vehicle/MMTGearboxComponent.cs" id="6_00kkr"]
+[ext_resource type="Curve" uid="uid://y2xy2fuub4xr" path="res://vehicle/tank_torque_curve.tres" id="6_l5kro"]
+[ext_resource type="Script" uid="uid://lwtwnau0wngn" path="res://vehicle/MMTClutchBrakeDifferential.cs" id="7_00kkr"]
+[ext_resource type="ArrayMesh" uid="uid://dgnxnctqyo81" path="res://vehicle/visuals/t34/t34_idler.tres" id="8_7wn1c"]
+[ext_resource type="ArrayMesh" uid="uid://de6o5nmrip518" path="res://vehicle/visuals/t34/t34_road_wheel.tres" id="8_np383"]
+[ext_resource type="ArrayMesh" uid="uid://icqx81nonkfg" path="res://vehicle/visuals/t34/t34_sprocket.tres" id="9_7wn1c"]
+[ext_resource type="Script" uid="uid://bc17t6c7gce7e" path="res://vehicle/visuals/MMTTrackPBDVisualizer.cs" id="10_00kkr"]
+[ext_resource type="ArrayMesh" uid="uid://d4jac8neuplbq" path="res://vehicle/visuals/t34/tracklink_a.tres" id="11_l5kro"]
+[ext_resource type="ArrayMesh" uid="uid://beqa6e6eniqfb" path="res://vehicle/visuals/t34/tracklink_b.tres" id="12_l5kro"]
+[ext_resource type="Script" uid="uid://bu03o4p2ufgcf" path="res://vehicle/visuals/MMTTankWheelVisualizer.cs" id="13_qlcvx"]
+[ext_resource type="Script" uid="uid://c2smd5tew6p01" path="res://vehicle/mmt_tank_input_filter.gd" id="15_00kkr"]
+[ext_resource type="Script" uid="uid://c60b135w3di8a" path="res://vehicle/MMTT34DebugDisplay.cs" id="17_l5kro"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ycji8"]
+points = PackedVector3Array(-0.53683686, 2.3141255, -0.66199106, 1.0593507, 1.962096, 0.7289295, 1.0593507, 1.7087333, 0.7289295, -0.20687987, 2.0885293, 5.0336156, -1.0933888, 1.7087333, 0.4748727, 0.9324959, 2.341892, 0.6021986, 0.6326031, 1.7299248, -0.84127057, 0.04598695, 1.8354146, 5.0336156, -0.96674466, 2.341892, 0.4748727, -0.5638176, 1.7215092, -0.9220594, 0.512227, 2.3194726, -0.7111728, -0.7134564, 2.341892, 1.4887199, 0.04598695, 2.0885293, 5.0336156, -0.58681226, 1.7087333, 1.8689127, -0.20687987, 1.8354146, 5.0336156, -0.96674466, 2.341892, -0.0308609, 0.6792076, 2.341892, 1.4887199, 1.0593507, 2.0885293, 0.4748727, 0.5525635, 1.7087333, 1.8689127, -1.0933888, 1.962096, 0.4748727, -0.7789575, 1.7322506, -0.58375835, 0.85669875, 1.734005, -0.33509544, 0.5053456, 2.1994684, -0.79276425, 0.71831834, 2.0818045, -0.494384, 0.80585176, 1.7087333, 1.6154509, -0.5300787, 2.196303, -0.74210304, 0.71128947, 2.3055115, -0.24625921, 0.9324959, 2.0885293, 1.1091223, -0.7134564, 1.7087333, 1.7421818, 0.9573558, 1.7387319, 0.04633228, 0.6181579, 1.9676392, -0.7782146, 0.8353942, 1.9685608, -0.27829215)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_00kkr"]
+points = PackedVector3Array(-0.92029995, 0.7112869, -2.9198263, 1.0592144, 1.7085971, -0.15783937, 0.84604096, 0.3791, -2.6739001, -0.8803608, 0.3791, 2.2766323, -0.84061044, 1.6162653, -1.890252, 1.5658777, 1.0754507, -3.0708156, -0.7133324, 1.7085971, 1.7402111, -1.5999157, 1.0754507, -3.0708156, 1.5658777, 0.69589007, 3.1341395, -0.8803608, 0.3791, -2.6739001, 1.5658777, 1.2021072, 2.8808637, -1.5999157, 0.69589007, 3.1341395, -1.5999157, 1.2021072, 2.8808637, 0.84604096, 0.3791, 2.2766323, -1.0932524, 1.7085971, 0.09422173, 0.82782656, 1.632055, -1.940494, 0.8057278, 1.7085971, 1.6138769, 1.5658777, 0.9490668, -3.0708156, -1.5999157, 0.9490668, -3.0708156, -1.5999157, 1.2021072, -2.8175397, 1.5658777, 1.2021072, -2.8175397, 0.67898446, 1.7085971, 1.7402111, 0.8932632, 0.70885503, -2.9436743, -0.84007573, 1.7085971, 1.4869353, 1.5658777, 0.69589007, 3.0071979, -1.5999157, 0.69589007, 3.0071979)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wswdw"]
+albedo_color = Color(0.9831875, 0.42024046, 0.39005432, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_kgjw1"]
+material = SubResource("StandardMaterial3D_wswdw")
+top_radius = 0.415
+bottom_radius = 0.415
+height = 0.36
+
+[node name="MMTTank" type="RigidBody3D" unique_id=627720014 node_paths=PackedStringArray("engine", "gearbox", "track_diff", "left_track", "right_track", "input_filter")]
+collision_layer = 4
+collision_mask = 5
+mass = 32000.0
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, 0.38, 0.09)
+continuous_cd = true
+script = ExtResource("1_k1eck")
+auto_hold = null
+invert_steer_in_reverse = null
+engine = NodePath("MMT_Physics_Nodes/Drivetrain/Engine")
+gearbox = NodePath("MMT_Physics_Nodes/Drivetrain/Gearbox")
+track_diff = NodePath("MMT_Physics_Nodes/Drivetrain/TrackDiff")
+left_track = NodePath("MMT_Physics_Nodes/Tracks/LeftTrack")
+right_track = NodePath("MMT_Physics_Nodes/Tracks/RightTrack")
+input_filter = NodePath("MMT_Physics_Nodes/Control/MMTInputFilter")
+physics_substeps = null
+climb_assist_enabled = null
+climb_assist_strength = null
+climb_assist_speed_threshold = null
+climb_assist_throttle_min = null
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=1359722773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38406432, 0.08736125)
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=112441948]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -0.39337233, 0)
+shape = SubResource("ConvexPolygonShape3D_ycji8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1776743373]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -0.39337233, 0)
+shape = SubResource("ConvexPolygonShape3D_00kkr")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1638944044]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -0.39337233, 0)
+mesh = ExtResource("2_ycji8")
+
+[node name="MMT_Physics_Nodes" type="Node3D" parent="." unique_id=646292758]
+
+[node name="Tracks" type="Node3D" parent="MMT_Physics_Nodes" unique_id=1225810145]
+
+[node name="LeftTrack" type="Node3D" parent="MMT_Physics_Nodes/Tracks" unique_id=1533606683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 0.39437628, 0)
+script = ExtResource("3_bi2e4")
+
+[node name="RoadWheel_L1" type="Marker3D" parent="MMT_Physics_Nodes/Tracks/LeftTrack" unique_id=1656468491 node_paths=PackedStringArray("TrackParent")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.8183789)
+script = ExtResource("4_qlcvx")
+WheelRiseSpeed = 12.0
+BumpStopThreshold = 0.6
+GroundCollisionMask = 5
+TrackParent = NodePath("..")
+
+[node name="RoadWheel_L2" type="Marker3D" parent="MMT_Physics_Nodes/Tracks/LeftTrack" unique_id=1531001415 node_paths=PackedStringArray("TrackParent")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.86)
+script = ExtResource("4_qlcvx")
+WheelRiseSpeed = 12.0
+BumpStopThreshold = 0.6
+GroundCollisionMask = 5
+TrackParent = NodePath("..")
+
+[node name="RoadWheel_L3" type="Marker3D" parent="MMT_Physics_Nodes/Tracks/LeftTrack" unique_id=1883527109 node_paths=PackedStringArray("TrackParent")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.164)
+script = ExtResource("4_qlcvx")
+WheelRiseSpeed = 12.0
+BumpStopThreshold = 0.6
+GroundCollisionMask = 5
+TrackParent = NodePath("..")
+
+[node name="RoadWheel_L4" type="Marker3D" parent="MMT_Physics_Nodes/Tracks/LeftTrack" unique_id=1090760711 node_paths=PackedStringArray("TrackParent")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.024)
+script = ExtResource("4_qlcvx")
+WheelRiseSpeed = 12.0
+BumpStopThreshold = 0.6
+GroundCollisionMask = 5
+TrackParent = NodePath("..")
+
+[node name="RoadWheel_L5" type="Marker3D" parent="MMT_Physics_Nodes/Tracks/LeftTrack" unique_id=675155190 node_paths=PackedStringArray("TrackParent")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.884)
+script = ExtResource("4_qlcvx")
+WheelRiseSpeed = 12.0
+BumpStopThreshold = 0.6
+GroundCollisionMask = 5
+TrackParent = NodePath("..")
+
+[node name="RightTrack" type="Node3D" parent="MMT_Physics_Nodes/Tracks" unique_id=275090893]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 0.39437628, 0)
+script = ExtResource("3_bi2e4")
+
+[node name="RoadWheel_R1" type="Marker3D" parent="MMT_Physics_Nodes/Tracks/RightTrack" unique_id=416181198 node_paths=PackedStringArray("TrackParent")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.818)
+script = ExtResource("4_qlcvx")
+WheelRiseSpeed = 12.0
+BumpStopThreshold = 0.6
+GroundCollisionMask = 5
+TrackParent = NodePath("..")
+
+[node name="RoadWheel_R2" type="Marker3D" parent="MMT_Physics_Nodes/Tracks/RightTrack" unique_id=213957805 node_paths=PackedStringArray("TrackParent")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.86)
+script = ExtResource("4_qlcvx")
+WheelRiseSpeed = 12.0
+BumpStopThreshold = 0.6
+GroundCollisionMask = 5
+TrackParent = NodePath("..")
+
+[node name="RoadWheel_R3" type="Marker3D" parent="MMT_Physics_Nodes/Tracks/RightTrack" unique_id=982744903 node_paths=PackedStringArray("TrackParent")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.164)
+script = ExtResource("4_qlcvx")
+WheelRiseSpeed = 12.0
+BumpStopThreshold = 0.6
+GroundCollisionMask = 5
+TrackParent = NodePath("..")
+
+[node name="RoadWheel_R4" type="Marker3D" parent="MMT_Physics_Nodes/Tracks/RightTrack" unique_id=883479032 node_paths=PackedStringArray("TrackParent")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.024)
+script = ExtResource("4_qlcvx")
+WheelRiseSpeed = 12.0
+BumpStopThreshold = 0.6
+GroundCollisionMask = 5
+TrackParent = NodePath("..")
+
+[node name="RoadWheel_R5" type="Marker3D" parent="MMT_Physics_Nodes/Tracks/RightTrack" unique_id=1259968096 node_paths=PackedStringArray("TrackParent")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.884)
+script = ExtResource("4_qlcvx")
+WheelRiseSpeed = 12.0
+BumpStopThreshold = 0.6
+GroundCollisionMask = 5
+TrackParent = NodePath("..")
+
+[node name="Drivetrain" type="Node3D" parent="MMT_Physics_Nodes" unique_id=309189930]
+
+[node name="Engine" type="Node" parent="MMT_Physics_Nodes/Drivetrain" unique_id=1982848114 node_paths=PackedStringArray("OutputNode")]
+script = ExtResource("5_00kkr")
+OutputNode = NodePath("../Gearbox")
+TorqueCurve = ExtResource("6_l5kro")
+
+[node name="Gearbox" type="Node" parent="MMT_Physics_Nodes/Drivetrain" unique_id=313997170 node_paths=PackedStringArray("OutputNode")]
+script = ExtResource("6_00kkr")
+OutputNode = NodePath("../TrackDiff")
+
+[node name="TrackDiff" type="Node" parent="MMT_Physics_Nodes/Drivetrain" unique_id=681381037 node_paths=PackedStringArray("LeftTrack", "RightTrack")]
+script = ExtResource("7_00kkr")
+LeftTrack = NodePath("../../Tracks/LeftTrack")
+RightTrack = NodePath("../../Tracks/RightTrack")
+
+[node name="Control" type="Node3D" parent="MMT_Physics_Nodes" unique_id=1721457330]
+
+[node name="MMTInputFilter" type="Node" parent="MMT_Physics_Nodes/Control" unique_id=791130561]
+script = ExtResource("15_00kkr")
+metadata/_custom_type_script = "uid://c2smd5tew6p01"
+
+[node name="MMT_Visual_Nodes" type="Node3D" parent="." unique_id=210218168]
+
+[node name="LeftTrackVisuals" type="Node3D" parent="MMT_Visual_Nodes" unique_id=486157679]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 0.4926628, 0)
+
+[node name="MMTTrackPBDVisualizer_L" type="Node3D" parent="MMT_Visual_Nodes/LeftTrackVisuals" unique_id=96184721 node_paths=PackedStringArray("TrackComponent", "IdlerVisual", "SprocketVisual", "RoadWheelsVisual")]
+script = ExtResource("10_00kkr")
+TrackComponent = NodePath("../../../MMT_Physics_Nodes/Tracks/LeftTrack")
+IdlerVisual = NodePath("../Idler_L")
+SprocketVisual = NodePath("../Sprocket_L")
+RoadWheelsVisual = [NodePath("../RoadWheel_L1"), NodePath("../RoadWheel_L2"), NodePath("../RoadWheel_L3"), NodePath("../RoadWheel_L4"), NodePath("../RoadWheel_L5")]
+TrackLinkMeshes = Array[Mesh]([ExtResource("11_l5kro"), ExtResource("12_l5kro")])
+FixedLinkCount = 68
+SolverIterations = 12
+TrackSlackLength = 0.06
+TrackBendingStiffness = 0.6
+ParticleGravity = 25.0
+EnablePitchAdjustment = false
+
+[node name="Idler_L" type="Node3D" parent="MMT_Visual_Nodes/LeftTrackVisuals" unique_id=930604362 node_paths=PackedStringArray("TrackComponent", "HubNode", "WheelMesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12854847, -0.023077965)
+script = ExtResource("13_qlcvx")
+Definition = 2
+WheelRadius = 0.25
+TrackComponent = NodePath("../../../MMT_Physics_Nodes/Tracks/LeftTrack")
+HubNode = NodePath("Hub")
+WheelMesh = NodePath("Hub/idler")
+ReverseSpinDirection = true
+
+[node name="Hub" type="Node3D" parent="MMT_Visual_Nodes/LeftTrackVisuals/Idler_L" unique_id=403151099]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.6182609)
+
+[node name="idler" type="MeshInstance3D" parent="MMT_Visual_Nodes/LeftTrackVisuals/Idler_L/Hub" unique_id=187316546]
+transform = Transform3D(-1, 1.509958e-07, 0, -1.509958e-07, -1, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("8_7wn1c")
+skeleton = NodePath("")
+
+[node name="marker" type="MeshInstance3D" parent="MMT_Visual_Nodes/LeftTrackVisuals/Idler_L/Hub/idler" unique_id=533712840]
+transform = Transform3D(-1.7595585e-09, -0.040254008, 0, 0.040254008, -1.7595585e-09, 0, 0, 0, 0.040254008, 0.16980135, -0.22082922, 0)
+mesh = SubResource("CylinderMesh_kgjw1")
+skeleton = NodePath("../../../../RoadWheel_R1")
+
+[node name="Sprocket_L" type="Node3D" parent="MMT_Visual_Nodes/LeftTrackVisuals" unique_id=1832426279 node_paths=PackedStringArray("TrackComponent", "HubNode", "WheelMesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.20569766, -0.056045063)
+script = ExtResource("13_qlcvx")
+Definition = 1
+WheelRadius = 0.3
+TrackComponent = NodePath("../../../MMT_Physics_Nodes/Tracks/LeftTrack")
+HubNode = NodePath("Hub")
+WheelMesh = NodePath("Hub/sprocket")
+ReverseSpinDirection = true
+
+[node name="Hub" type="Node3D" parent="MMT_Visual_Nodes/LeftTrackVisuals/Sprocket_L" unique_id=169129040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.717687)
+
+[node name="sprocket" type="MeshInstance3D" parent="MMT_Visual_Nodes/LeftTrackVisuals/Sprocket_L/Hub" unique_id=980827704]
+transform = Transform3D(-1, 1.509958e-07, 0, -1.509958e-07, -1, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("9_7wn1c")
+skeleton = NodePath("../../../RoadWheel_R1")
+
+[node name="marker" type="MeshInstance3D" parent="MMT_Visual_Nodes/LeftTrackVisuals/Sprocket_L/Hub/sprocket" unique_id=672185155]
+transform = Transform3D(-3.801847e-09, -0.08697611, 0, 0.08697611, -3.801847e-09, 0, 0, 0, 0.08697611, 0.12766266, -0.25530893, 0)
+mesh = SubResource("CylinderMesh_kgjw1")
+skeleton = NodePath("../../../../RoadWheel_R1")
+
+[node name="RoadWheel_L1" type="Node3D" parent="MMT_Visual_Nodes/LeftTrackVisuals" unique_id=367465802 node_paths=PackedStringArray("PhysicsRoadWheel", "HubNode", "WheelMesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11840582, -1.8183789)
+script = ExtResource("13_qlcvx")
+PhysicsRoadWheel = NodePath("../../../MMT_Physics_Nodes/Tracks/LeftTrack/RoadWheel_L1")
+HubNode = NodePath("Hub")
+WheelMesh = NodePath("Hub/RoadWheel")
+ReverseSpinDirection = true
+
+[node name="Hub" type="Node3D" parent="MMT_Visual_Nodes/LeftTrackVisuals/RoadWheel_L1" unique_id=1351903633]
+
+[node name="RoadWheel" type="MeshInstance3D" parent="MMT_Visual_Nodes/LeftTrackVisuals/RoadWheel_L1/Hub" unique_id=1751485963]
+transform = Transform3D(-1, 1.509958e-07, 0, -1.509958e-07, -1, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("8_np383")
+skeleton = NodePath("")
+
+[node name="marker" type="MeshInstance3D" parent="MMT_Visual_Nodes/LeftTrackVisuals/RoadWheel_L1/Hub/RoadWheel" unique_id=787556715]
+transform = Transform3D(-3.801847e-09, 0.08697611, 0, -0.08697611, -3.801847e-09, 0, 0, 0, 0.08697611, 0.16313505, -0.35599074, 0)
+mesh = SubResource("CylinderMesh_kgjw1")
+skeleton = NodePath("")
+
+[node name="RoadWheel_L2" type="Node3D" parent="MMT_Visual_Nodes/LeftTrackVisuals" unique_id=1351588391 node_paths=PackedStringArray("PhysicsRoadWheel", "HubNode", "WheelMesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11840582, -0.86)
+script = ExtResource("13_qlcvx")
+WheelRadius = 0.42
+PhysicsRoadWheel = NodePath("../../../MMT_Physics_Nodes/Tracks/LeftTrack/RoadWheel_L2")
+HubNode = NodePath("Hub")
+WheelMesh = NodePath("Hub/RoadWheel")
+ReverseSpinDirection = true
+
+[node name="Hub" type="Node3D" parent="MMT_Visual_Nodes/LeftTrackVisuals/RoadWheel_L2" unique_id=216730526]
+
+[node name="RoadWheel" type="MeshInstance3D" parent="MMT_Visual_Nodes/LeftTrackVisuals/RoadWheel_L2/Hub" unique_id=1878719335]
+transform = Transform3D(-1, 1.509958e-07, 0, -1.509958e-07, -1, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("8_np383")
+skeleton = NodePath("")
+
+[node name="marker" type="MeshInstance3D" parent="MMT_Visual_Nodes/LeftTrackVisuals/RoadWheel_L2/Hub/RoadWheel" unique_id=134601303]
+transform = Transform3D(-3.801847e-09, 0.08697611, 0, -0.08697611, -3.801847e-09, 0, 0, 0, 0.08697611, 0.16313505, -0.35599074, 0)
+mesh = SubResource("CylinderMesh_kgjw1")
+skeleton = NodePath("")
+
+[node name="RoadWheel_L3" type="Node3D" parent="MMT_Visual_Nodes/LeftTrackVisuals" unique_id=1994361195 node_paths=PackedStringArray("PhysicsRoadWheel", "HubNode", "WheelMesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11840582, 0.16443634)
+script = ExtResource("13_qlcvx")
+WheelRadius = 0.42
+PhysicsRoadWheel = NodePath("../../../MMT_Physics_Nodes/Tracks/LeftTrack/RoadWheel_L3")
+HubNode = NodePath("Hub")
+WheelMesh = NodePath("Hub/RoadWheel")
+ReverseSpinDirection = true
+
+[node name="Hub" type="Node3D" parent="MMT_Visual_Nodes/LeftTrackVisuals/RoadWheel_L3" unique_id=829689651]
+
+[node name="RoadWheel" type="MeshInstance3D" parent="MMT_Visual_Nodes/LeftTrackVisuals/RoadWheel_L3/Hub" unique_id=1854793562]
+transform = Transform3D(-1, 1.509958e-07, 0, -1.509958e-07, -1, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("8_np383")
+skeleton = NodePath("")
+
+[node name="marker" type="MeshInstance3D" parent="MMT_Visual_Nodes/LeftTrackVisuals/RoadWheel_L3/Hub/RoadWheel" unique_id=697470793]
+transform = Transform3D(-3.801847e-09, 0.08697611, 0, -0.08697611, -3.801847e-09, 0, 0, 0, 0.08697611, 0.16313505, -0.35599074, 0)
+mesh = SubResource("CylinderMesh_kgjw1")
+skeleton = NodePath("")
+
+[node name="RoadWheel_L4" type="Node3D" parent="MMT_Visual_Nodes/LeftTrackVisuals" unique_id=1446128147 node_paths=PackedStringArray("PhysicsRoadWheel", "HubNode", "WheelMesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11840582, 1.0244364)
+script = ExtResource("13_qlcvx")
+WheelRadius = 0.42
+PhysicsRoadWheel = NodePath("../../../MMT_Physics_Nodes/Tracks/LeftTrack/RoadWheel_L4")
+HubNode = NodePath("Hub")
+WheelMesh = NodePath("Hub/RoadWheel")
+ReverseSpinDirection = true
+
+[node name="Hub" type="Node3D" parent="MMT_Visual_Nodes/LeftTrackVisuals/RoadWheel_L4" unique_id=2136405607]
+
+[node name="RoadWheel" type="MeshInstance3D" parent="MMT_Visual_Nodes/LeftTrackVisuals/RoadWheel_L4/Hub" unique_id=240090742]
+transform = Transform3D(-1, 1.509958e-07, 0, -1.509958e-07, -1, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("8_np383")
+skeleton = NodePath("")
+
+[node name="marker" type="MeshInstance3D" parent="MMT_Visual_Nodes/LeftTrackVisuals/RoadWheel_L4/Hub/RoadWheel" unique_id=163934849]
+transform = Transform3D(-3.801847e-09, 0.08697611, 0, -0.08697611, -3.801847e-09, 0, 0, 0, 0.08697611, 0.16313505, -0.35599074, 0)
+mesh = SubResource("CylinderMesh_kgjw1")
+skeleton = NodePath("")
+
+[node name="RoadWheel_L5" type="Node3D" parent="MMT_Visual_Nodes/LeftTrackVisuals" unique_id=819162361 node_paths=PackedStringArray("PhysicsRoadWheel", "HubNode", "WheelMesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11840582, 1.8844364)
+script = ExtResource("13_qlcvx")
+WheelRadius = 0.42
+PhysicsRoadWheel = NodePath("../../../MMT_Physics_Nodes/Tracks/LeftTrack/RoadWheel_L5")
+HubNode = NodePath("Hub")
+WheelMesh = NodePath("Hub/RoadWheel")
+ReverseSpinDirection = true
+
+[node name="Hub" type="Node3D" parent="MMT_Visual_Nodes/LeftTrackVisuals/RoadWheel_L5" unique_id=1482829092]
+
+[node name="RoadWheel" type="MeshInstance3D" parent="MMT_Visual_Nodes/LeftTrackVisuals/RoadWheel_L5/Hub" unique_id=1791529962]
+transform = Transform3D(-1, 1.509958e-07, 0, -1.509958e-07, -1, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("8_np383")
+skeleton = NodePath("")
+
+[node name="marker" type="MeshInstance3D" parent="MMT_Visual_Nodes/LeftTrackVisuals/RoadWheel_L5/Hub/RoadWheel" unique_id=743643942]
+transform = Transform3D(-3.801847e-09, 0.08697611, 0, -0.08697611, -3.801847e-09, 0, 0, 0, 0.08697611, 0.16313505, -0.35599074, 0)
+mesh = SubResource("CylinderMesh_kgjw1")
+skeleton = NodePath("")
+
+[node name="RightTrackVisuals" type="Node3D" parent="MMT_Visual_Nodes" unique_id=943905295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 0.4925425, 0)
+
+[node name="MMTTrackPBDVisualizer_R" type="Node3D" parent="MMT_Visual_Nodes/RightTrackVisuals" unique_id=2035044358 node_paths=PackedStringArray("TrackComponent", "IdlerVisual", "SprocketVisual", "RoadWheelsVisual")]
+script = ExtResource("10_00kkr")
+TrackComponent = NodePath("../../../MMT_Physics_Nodes/Tracks/RightTrack")
+IdlerVisual = NodePath("../Idler_R")
+SprocketVisual = NodePath("../Sprocket_R")
+RoadWheelsVisual = [NodePath("../RoadWheel_R1"), NodePath("../RoadWheel_R2"), NodePath("../RoadWheel_R3"), NodePath("../RoadWheel_R4"), NodePath("../RoadWheel_R5")]
+TrackLinkMeshes = Array[Mesh]([ExtResource("11_l5kro"), ExtResource("12_l5kro")])
+FixedLinkCount = 68
+SolverIterations = 12
+TrackSlackLength = 0.06
+TrackBendingStiffness = 0.6
+ParticleGravity = 25.0
+EnablePitchAdjustment = false
+
+[node name="Idler_R" type="Node3D" parent="MMT_Visual_Nodes/RightTrackVisuals" unique_id=1628298609 node_paths=PackedStringArray("TrackComponent", "HubNode", "WheelMesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12854847, -0.023077965)
+script = ExtResource("13_qlcvx")
+Definition = 2
+WheelRadius = 0.25
+TrackComponent = NodePath("../../../MMT_Physics_Nodes/Tracks/RightTrack")
+HubNode = NodePath("Hub")
+WheelMesh = NodePath("Hub/idler")
+
+[node name="Hub" type="Node3D" parent="MMT_Visual_Nodes/RightTrackVisuals/Idler_R" unique_id=1455109000]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.6182609)
+
+[node name="idler" type="MeshInstance3D" parent="MMT_Visual_Nodes/RightTrackVisuals/Idler_R/Hub" unique_id=548440888]
+transform = Transform3D(1, -1.509958e-07, -8.742278e-08, -1.509958e-07, -1, 0, -8.742278e-08, 1.3200472e-14, -1, 0, 0, 0)
+mesh = ExtResource("8_7wn1c")
+skeleton = NodePath("")
+
+[node name="marker" type="MeshInstance3D" parent="MMT_Visual_Nodes/RightTrackVisuals/Idler_R/Hub/idler" unique_id=1858299850]
+transform = Transform3D(-1.7595585e-09, -0.040254008, 0, 0.040254008, -1.7595585e-09, 0, 0, 0, 0.040254008, 0.16980135, -0.22082922, 0)
+mesh = SubResource("CylinderMesh_kgjw1")
+skeleton = NodePath("../../../../RoadWheel_R1")
+
+[node name="Sprocket_R" type="Node3D" parent="MMT_Visual_Nodes/RightTrackVisuals" unique_id=1121703256 node_paths=PackedStringArray("TrackComponent", "HubNode", "WheelMesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.20569766, -0.056045063)
+script = ExtResource("13_qlcvx")
+Definition = 1
+WheelRadius = 0.3
+TrackComponent = NodePath("../../../MMT_Physics_Nodes/Tracks/RightTrack")
+HubNode = NodePath("Hub")
+WheelMesh = NodePath("Hub/sprocket")
+
+[node name="Hub" type="Node3D" parent="MMT_Visual_Nodes/RightTrackVisuals/Sprocket_R" unique_id=2084016136]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.717687)
+
+[node name="sprocket" type="MeshInstance3D" parent="MMT_Visual_Nodes/RightTrackVisuals/Sprocket_R/Hub" unique_id=795318006]
+transform = Transform3D(1, -1.509958e-07, -8.742278e-08, -1.509958e-07, -1, 0, -8.742278e-08, 1.3200472e-14, -1, 0, 0, 0)
+mesh = ExtResource("9_7wn1c")
+skeleton = NodePath("../../../RoadWheel_R1")
+
+[node name="marker" type="MeshInstance3D" parent="MMT_Visual_Nodes/RightTrackVisuals/Sprocket_R/Hub/sprocket" unique_id=86679844]
+transform = Transform3D(-3.801847e-09, -0.08697611, 0, 0.08697611, -3.801847e-09, 0, 0, 0, 0.08697611, 0.12766266, -0.25530893, 0)
+mesh = SubResource("CylinderMesh_kgjw1")
+skeleton = NodePath("../../../../RoadWheel_R1")
+
+[node name="RoadWheel_R1" type="Node3D" parent="MMT_Visual_Nodes/RightTrackVisuals" unique_id=294415590 node_paths=PackedStringArray("PhysicsRoadWheel", "HubNode", "WheelMesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11840582, -1.8183789)
+script = ExtResource("13_qlcvx")
+PhysicsRoadWheel = NodePath("../../../MMT_Physics_Nodes/Tracks/RightTrack/RoadWheel_R1")
+HubNode = NodePath("Hub")
+WheelMesh = NodePath("Hub/RoadWheel")
+
+[node name="Hub" type="Node3D" parent="MMT_Visual_Nodes/RightTrackVisuals/RoadWheel_R1" unique_id=253199400]
+
+[node name="RoadWheel" type="MeshInstance3D" parent="MMT_Visual_Nodes/RightTrackVisuals/RoadWheel_R1/Hub" unique_id=1450258297]
+transform = Transform3D(1, -1.509958e-07, -8.742278e-08, -1.509958e-07, -1, 0, -8.742278e-08, 1.3200472e-14, -1, 0, 0, 0)
+mesh = ExtResource("8_np383")
+skeleton = NodePath("")
+
+[node name="marker" type="MeshInstance3D" parent="MMT_Visual_Nodes/RightTrackVisuals/RoadWheel_R1/Hub/RoadWheel" unique_id=1775114880]
+transform = Transform3D(-3.801847e-09, 0.08697611, 0, -0.08697611, -3.801847e-09, 0, 0, 0, 0.08697611, 0.16313505, -0.35599074, 0)
+mesh = SubResource("CylinderMesh_kgjw1")
+skeleton = NodePath("")
+
+[node name="RoadWheel_R2" type="Node3D" parent="MMT_Visual_Nodes/RightTrackVisuals" unique_id=1787601261 node_paths=PackedStringArray("PhysicsRoadWheel", "HubNode", "WheelMesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11840582, -0.86)
+script = ExtResource("13_qlcvx")
+PhysicsRoadWheel = NodePath("../../../MMT_Physics_Nodes/Tracks/RightTrack/RoadWheel_R2")
+HubNode = NodePath("Hub")
+WheelMesh = NodePath("Hub/RoadWheel")
+
+[node name="Hub" type="Node3D" parent="MMT_Visual_Nodes/RightTrackVisuals/RoadWheel_R2" unique_id=843878574]
+
+[node name="RoadWheel" type="MeshInstance3D" parent="MMT_Visual_Nodes/RightTrackVisuals/RoadWheel_R2/Hub" unique_id=1123514583]
+transform = Transform3D(1, -1.509958e-07, -8.742278e-08, -1.509958e-07, -1, 0, -8.742278e-08, 1.3200472e-14, -1, 0, 0, 0)
+mesh = ExtResource("8_np383")
+skeleton = NodePath("")
+
+[node name="marker" type="MeshInstance3D" parent="MMT_Visual_Nodes/RightTrackVisuals/RoadWheel_R2/Hub/RoadWheel" unique_id=1610304899]
+transform = Transform3D(-3.801847e-09, 0.08697611, 0, -0.08697611, -3.801847e-09, 0, 0, 0, 0.08697611, 0.16313505, -0.35599074, 0)
+mesh = SubResource("CylinderMesh_kgjw1")
+skeleton = NodePath("")
+
+[node name="RoadWheel_R3" type="Node3D" parent="MMT_Visual_Nodes/RightTrackVisuals" unique_id=570338910 node_paths=PackedStringArray("PhysicsRoadWheel", "HubNode", "WheelMesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11840582, 0.16443634)
+script = ExtResource("13_qlcvx")
+PhysicsRoadWheel = NodePath("../../../MMT_Physics_Nodes/Tracks/RightTrack/RoadWheel_R3")
+HubNode = NodePath("Hub")
+WheelMesh = NodePath("Hub/RoadWheel")
+
+[node name="Hub" type="Node3D" parent="MMT_Visual_Nodes/RightTrackVisuals/RoadWheel_R3" unique_id=1863865820]
+
+[node name="RoadWheel" type="MeshInstance3D" parent="MMT_Visual_Nodes/RightTrackVisuals/RoadWheel_R3/Hub" unique_id=346307014]
+transform = Transform3D(1, -1.509958e-07, -8.742278e-08, -1.509958e-07, -1, 0, -8.742278e-08, 1.3200472e-14, -1, 0, 0, 0)
+mesh = ExtResource("8_np383")
+skeleton = NodePath("")
+
+[node name="marker" type="MeshInstance3D" parent="MMT_Visual_Nodes/RightTrackVisuals/RoadWheel_R3/Hub/RoadWheel" unique_id=1984922540]
+transform = Transform3D(-3.801847e-09, 0.08697611, 0, -0.08697611, -3.801847e-09, 0, 0, 0, 0.08697611, 0.16313505, -0.35599074, 0)
+mesh = SubResource("CylinderMesh_kgjw1")
+skeleton = NodePath("")
+
+[node name="RoadWheel_R4" type="Node3D" parent="MMT_Visual_Nodes/RightTrackVisuals" unique_id=273427183 node_paths=PackedStringArray("PhysicsRoadWheel", "HubNode", "WheelMesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11840582, 1.0244364)
+script = ExtResource("13_qlcvx")
+PhysicsRoadWheel = NodePath("../../../MMT_Physics_Nodes/Tracks/RightTrack/RoadWheel_R4")
+HubNode = NodePath("Hub")
+WheelMesh = NodePath("Hub/RoadWheel")
+
+[node name="Hub" type="Node3D" parent="MMT_Visual_Nodes/RightTrackVisuals/RoadWheel_R4" unique_id=1456076809]
+
+[node name="RoadWheel" type="MeshInstance3D" parent="MMT_Visual_Nodes/RightTrackVisuals/RoadWheel_R4/Hub" unique_id=819717770]
+transform = Transform3D(1, -1.509958e-07, -8.742278e-08, -1.509958e-07, -1, 0, -8.742278e-08, 1.3200472e-14, -1, 0, 0, 0)
+mesh = ExtResource("8_np383")
+skeleton = NodePath("")
+
+[node name="marker" type="MeshInstance3D" parent="MMT_Visual_Nodes/RightTrackVisuals/RoadWheel_R4/Hub/RoadWheel" unique_id=775617020]
+transform = Transform3D(-3.801847e-09, 0.08697611, 0, -0.08697611, -3.801847e-09, 0, 0, 0, 0.08697611, 0.16313505, -0.35599074, 0)
+mesh = SubResource("CylinderMesh_kgjw1")
+skeleton = NodePath("")
+
+[node name="RoadWheel_R5" type="Node3D" parent="MMT_Visual_Nodes/RightTrackVisuals" unique_id=1640801205 node_paths=PackedStringArray("PhysicsRoadWheel", "HubNode", "WheelMesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11840582, 1.8844364)
+script = ExtResource("13_qlcvx")
+PhysicsRoadWheel = NodePath("../../../MMT_Physics_Nodes/Tracks/RightTrack/RoadWheel_R5")
+HubNode = NodePath("Hub")
+WheelMesh = NodePath("Hub/RoadWheel")
+
+[node name="Hub" type="Node3D" parent="MMT_Visual_Nodes/RightTrackVisuals/RoadWheel_R5" unique_id=298870659]
+
+[node name="RoadWheel" type="MeshInstance3D" parent="MMT_Visual_Nodes/RightTrackVisuals/RoadWheel_R5/Hub" unique_id=1796094637]
+transform = Transform3D(1, -1.509958e-07, -8.742278e-08, -1.509958e-07, -1, 0, -8.742278e-08, 1.3200472e-14, -1, 0, 0, 0)
+mesh = ExtResource("8_np383")
+skeleton = NodePath("")
+
+[node name="marker" type="MeshInstance3D" parent="MMT_Visual_Nodes/RightTrackVisuals/RoadWheel_R5/Hub/RoadWheel" unique_id=313262888]
+transform = Transform3D(-3.801847e-09, 0.08697611, 0, -0.08697611, -3.801847e-09, 0, 0, 0, 0.08697611, 0.16313505, -0.35599074, 0)
+mesh = SubResource("CylinderMesh_kgjw1")
+skeleton = NodePath("")
+
+[node name="MMTDebugDisplay" type="Control" parent="." unique_id=1346766502]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("17_l5kro")
+VizSections = 127
